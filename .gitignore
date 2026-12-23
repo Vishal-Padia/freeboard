@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local research brief
+intellect-4-stability-project.md
+NOTES.md
