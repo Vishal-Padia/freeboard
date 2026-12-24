@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if (( $# == 0 )); then
+    echo 'Usage: scripts/run-modal FILE.py[::FUNCTION] [ARGS...]' >&2
+    exit 2
+fi
+mkdir -p logs
+log=$(mktemp "logs/$(date -u +%Y%m%dT%H%M%SZ)-$(basename "${1%%::*}" .py)-XXXXXX")
+echo "Modal log: $log"
+MODAL_PROFILE=capstan uv run --locked modal run "$@" 2>&1 | tee "$log"
