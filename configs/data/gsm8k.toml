@@ -9,10 +9,10 @@ env.agent.runtime.type = "subprocess"
 env.agent.scoring.skip.truncated = 0.0
 
 [orchestrator.eval]
-interval = 4
+interval = 8
 
 [orchestrator.eval.select]
-limit = 64
+limit = 128
 
 [orchestrator.eval.sampling]
 max_completion_tokens = 1024

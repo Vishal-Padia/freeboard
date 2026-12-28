@@ -16,7 +16,7 @@ type = "filesystem"
 
 [orchestrator]
 batch_size = 64
-max_staleness = 16
+max_staleness = 32
 strict_staleness = true
 
 [orchestrator.renderer]
