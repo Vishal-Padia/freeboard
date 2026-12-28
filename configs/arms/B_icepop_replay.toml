@@ -1,0 +1,10 @@
+# Arm B: IcePop, router replay ON, score centering OFF.
+
+[trainer]
+enable_router_replay = true
+
+[trainer.loss]
+type = "icepop"
+ratio_low = 0.2
+ratio_high = 5.0
+score_centering = false

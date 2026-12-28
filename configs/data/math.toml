@@ -1,0 +1,24 @@
+# Hendrycks MATH train + MATH-500 held-out eval overlay.
+
+[[orchestrator.train.source]]
+name = "math"
+env.taskset.id = "math_env"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+env.agent.scoring.skip.truncated = 0.0
+
+[orchestrator.eval]
+interval = 4
+
+[orchestrator.eval.select]
+limit = 64
+
+[orchestrator.eval.sampling]
+max_completion_tokens = 1536
+
+[[orchestrator.eval.source]]
+name = "math500-eval"
+env.taskset.id = "math500"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+group_size = 2

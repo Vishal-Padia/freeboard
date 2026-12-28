@@ -1,0 +1,55 @@
+# Base native prime-rl config for Trinity-Nano-Preview on 2xH200 (1 trainer + 1 inference).
+# Compose with a data overlay and an arm overlay, e.g.:
+#   rl @ configs/trinity_base.toml @ configs/data/gsm8k.toml @ configs/arms/E_ipo_free.toml
+
+max_steps = 8
+seq_len = 2048
+
+[deployment]
+type = "single_node"
+gpus_per_node = 2
+num_train_gpus = 1
+num_infer_gpus = 1
+
+[weight_broadcast]
+type = "filesystem"
+
+[orchestrator]
+batch_size = 64
+max_staleness = 16
+strict_staleness = true
+
+[orchestrator.renderer]
+name = "default"
+
+[orchestrator.train]
+group_size = 8
+
+[orchestrator.train.algo]
+type = "grpo"
+
+[orchestrator.train.sampling]
+temperature = 1.0
+top_p = 0.99
+top_k = 512
+max_completion_tokens = 1024
+
+[trainer.model]
+ep = 1
+attn = "flash_attention_2"
+compile = "None"
+ac = "None"
+ac_offloading = "None"
+fused_lm_head_token_chunk_size = "disabled"
+
+[trainer.optim]
+type = "adamw"
+lr = 5e-7
+
+[inference]
+
+[inference.vllm]
+max_model_len = 2048
+gpu_memory_utilization = 0.85
+reasoning_parser = "None"
+tool_call_parser = "None"

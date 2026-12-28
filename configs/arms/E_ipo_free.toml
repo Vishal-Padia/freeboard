@@ -1,0 +1,8 @@
+# Arm E: IPO (prime-rl default), router replay OFF.
+
+[trainer]
+enable_router_replay = false
+
+[trainer.loss]
+type = "ipo"
+eps = 0.3
