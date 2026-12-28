@@ -1,0 +1,11 @@
+# Arm D: IcePop, router replay ON, exact score centering ON (INTELLECT-4-inspired recipe).
+
+[trainer]
+enable_router_replay = true
+
+[trainer.loss]
+type = "icepop"
+ratio_low = 0.2
+ratio_high = 5.0
+score_centering = true
+score_centering_topk = 128

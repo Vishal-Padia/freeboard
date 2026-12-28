@@ -1,0 +1,8 @@
+# Arm F: IPO, router replay ON.
+
+[trainer]
+enable_router_replay = true
+
+[trainer.loss]
+type = "ipo"
+eps = 0.3

@@ -1,0 +1,175 @@
+{
+  "run_name": "calib-lr5e7",
+  "arm": "E_ipo_free",
+  "data": "gsm8k",
+  "lr": 5e-07,
+  "max_steps": 8,
+  "model": "arcee-ai/Trinity-Nano-Preview",
+  "revision": "e2ef4a3bebfb265283736454a24c8fb07cd30e75",
+  "prime_commit": "a38e62800099e5f7a485a0d767c94afee782da22",
+  "trainer": [
+    {
+      "step": 1,
+      "mismatch_kl_mean": 0.0038026406682451675,
+      "mismatch_kl_by_staleness": {
+        "0": 0.0038026406682451675
+      },
+      "is_masked_mean": 0.00028498857500380836,
+      "grad_norm": 3.4249517917633057,
+      "entropy_mean": 0.44128526706812365,
+      "peak_memory_gib": 94.9051513671875
+    },
+    {
+      "step": 2,
+      "mismatch_kl_mean": 0.004138894518922307,
+      "mismatch_kl_by_staleness": {
+        "1": 0.004138894518922307
+      },
+      "is_masked_mean": 0.000472975993034197,
+      "grad_norm": 3.3618483543395996,
+      "entropy_mean": 0.4146779055784617,
+      "peak_memory_gib": 94.9051513671875
+    },
+    {
+      "step": 3,
+      "mismatch_kl_mean": 0.005837091047355159,
+      "mismatch_kl_by_staleness": {
+        "2-3": 0.005837091047355159
+      },
+      "is_masked_mean": 0.0007907710823928937,
+      "grad_norm": 4.683624744415283,
+      "entropy_mean": 0.5024623484662535,
+      "peak_memory_gib": 94.9031982421875
+    },
+    {
+      "step": 4,
+      "mismatch_kl_mean": 0.005902258640764,
+      "mismatch_kl_by_staleness": {
+        "2-3": 0.005902258640764
+      },
+      "is_masked_mean": 0.0006720065794070251,
+      "grad_norm": 3.742408037185669,
+      "entropy_mean": 0.5664814552143318,
+      "peak_memory_gib": 94.9051513671875
+    },
+    {
+      "step": 5,
+      "mismatch_kl_mean": 0.0052646613900496145,
+      "mismatch_kl_by_staleness": {
+        "2-3": 0.00434050936635602,
+        "4-7": 0.005320683286032075
+      },
+      "is_masked_mean": 0.0004366201173979789,
+      "grad_norm": 2.97609543800354,
+      "entropy_mean": 0.34548212711994597,
+      "peak_memory_gib": 94.9071044921875
+    },
+    {
+      "step": 6,
+      "mismatch_kl_mean": 0.010024762588479093,
+      "mismatch_kl_by_staleness": {
+        "4-7": 0.010024762588479093
+      },
+      "is_masked_mean": 0.0013859093887731433,
+      "grad_norm": 3.993624687194824,
+      "entropy_mean": 0.38780463581106295,
+      "peak_memory_gib": 94.9071044921875
+    },
+    {
+      "step": 7,
+      "mismatch_kl_mean": 0.009161076516267465,
+      "mismatch_kl_by_staleness": {
+        "4-7": 0.009161076516267465
+      },
+      "is_masked_mean": 0.0015558084778604098,
+      "grad_norm": 3.5727381706237793,
+      "entropy_mean": 0.44325906981764773,
+      "peak_memory_gib": 94.9051513671875
+    },
+    {
+      "step": 8,
+      "mismatch_kl_mean": 0.010516409416374552,
+      "mismatch_kl_by_staleness": {
+        "4-7": 0.010516409416374552
+      },
+      "is_masked_mean": 0.0018253017296956386,
+      "grad_norm": 3.6744673252105713,
+      "entropy_mean": 0.34636588605511043,
+      "peak_memory_gib": 94.9031982421875
+    }
+  ],
+  "orchestrator": [
+    {
+      "step": 0.0,
+      "train_reward_mean": null,
+      "eval_reward_mean": 0.671875,
+      "staleness_token_mean": null,
+      "staleness_rollout_max": null,
+      "step_seconds": null
+    },
+    {
+      "step": 1,
+      "train_reward_mean": 0.8214285714285714,
+      "eval_reward_mean": null,
+      "staleness_token_mean": 0.0,
+      "staleness_rollout_max": 0.0,
+      "step_seconds": 106.12274760599996
+    },
+    {
+      "step": 2,
+      "train_reward_mean": 0.7361111111111112,
+      "eval_reward_mean": null,
+      "staleness_token_mean": 1.0,
+      "staleness_rollout_max": 1.0,
+      "step_seconds": 28.992989668999996
+    },
+    {
+      "step": 3,
+      "train_reward_mean": 0.7692307692307693,
+      "eval_reward_mean": null,
+      "staleness_token_mean": 2.0,
+      "staleness_rollout_max": 2.0,
+      "step_seconds": 27.09133312800003
+    },
+    {
+      "step": 4,
+      "train_reward_mean": 0.7708333333333334,
+      "eval_reward_mean": null,
+      "staleness_token_mean": 3.0,
+      "staleness_rollout_max": 3.0,
+      "step_seconds": 63.96410901799999
+    },
+    {
+      "step": 5,
+      "train_reward_mean": 0.9144736842105263,
+      "eval_reward_mean": null,
+      "staleness_token_mean": 3.9428449432719286,
+      "staleness_rollout_max": 4.0,
+      "step_seconds": 65.18408798799999
+    },
+    {
+      "step": 6,
+      "train_reward_mean": 0.90625,
+      "eval_reward_mean": null,
+      "staleness_token_mean": 4.20475488389237,
+      "staleness_rollout_max": 5.0,
+      "step_seconds": 55.11797925600001
+    },
+    {
+      "step": 7,
+      "train_reward_mean": 0.7692307692307693,
+      "eval_reward_mean": null,
+      "staleness_token_mean": 5.241525684404799,
+      "staleness_rollout_max": 6.0,
+      "step_seconds": 56.88793008599998
+    },
+    {
+      "step": 8,
+      "train_reward_mean": 0.8854166666666666,
+      "eval_reward_mean": null,
+      "staleness_token_mean": 6.27112215537536,
+      "staleness_rollout_max": 7.0,
+      "step_seconds": 54.11334084700002
+    }
+  ]
+}
