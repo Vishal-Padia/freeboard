@@ -312,11 +312,37 @@ def run_rl_remote(
     ]
     print("Launching native prime-rl:", " ".join(cmd), flush=True)
     t0 = time.monotonic()
-    subprocess.run(cmd, env=_prime_env(), check=True)
+    run_dir = out_root / run_name
+
+    import threading
+
+    stop_tail = threading.Event()
+
+    def _tail_trainer_log() -> None:
+        log_file = run_dir / "logs" / "attempt_1" / "trainer.log"
+        pos = 0
+        while not stop_tail.is_set():
+            if log_file.exists():
+                try:
+                    with log_file.open("r", errors="replace") as fh:
+                        fh.seek(pos)
+                        for line in fh:
+                            if "Step " in line or "Mismatch" in line or "ERROR" in line or "CRITICAL" in line:
+                                print(f"[trainer] {line.rstrip()}", flush=True)
+                        pos = fh.tell()
+                except OSError:
+                    pass
+            stop_tail.wait(5.0)
+
+    tailer = threading.Thread(target=_tail_trainer_log, daemon=True)
+    tailer.start()
+    try:
+        subprocess.run(cmd, env=_prime_env(), check=True)
+    finally:
+        stop_tail.set()
+        tailer.join(timeout=5)
     elapsed = time.monotonic() - t0
     RUNS_VOL.commit()
-
-    run_dir = out_root / run_name
     manifest = {
         "run_name": run_name,
         "arm": arm,
